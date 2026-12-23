@@ -8,6 +8,9 @@
     "fix": "dslint fix",
     "lint:staged": "dslint lint --staged",
     "lint:all": "dslint lint --files \"src/**/*.{tsx,css,ts}\"",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit",
+    "test": "node --test tests/*.test.mjs",
     "postinstall": "node -e \"if (process.env.VOLTA_SKIP_PNPM_SHIM !== '1' && process.env.npm_execpath && process.env.npm_execpath.includes('volta')) { console.log('⚠️  Volta detected. If pnpm fails, use: npm install or VOLTA_SKIP_PNPM_SHIM=1 pnpm install'); }\""
   },
   "keywords": [
@@ -22,15 +25,42 @@
     "@design-tools/design-ai-linter": "^0.0.7"
   },
   "devDependencies": {
-    "@types/node": "^20.0.0",
-    "typescript": "^5.0.0",
-    "tsx": "^4.0.0",
-    "zod": "^3.22.0"
+    "@types/node": "^20.19.43",
+    "typescript": "^5.9.3",
+    "tsx": "^4.23.16",
+    "zod": "^4.6.7"
   },
-  "packageManager": "pnpm@8.0.0",
+  "packageManager": "pnpm@8.15.9",
   "volta": {
     "node": "20.18.1",
-    "pnpm": "8.0.0"
+    "pnpm": "8.15.9"
+  },
+  "overrides": {
+    "brace-expansion": "^2.1.8",
+    "cross-spawn": "^7.1.2",
+    "diff": "^4.0.4",
+    "esbuild": "^0.25.0",
+    "gaxios": "^7.3.1",
+    "glob": "^15.0.10",
+    "jws": "^4.0.1",
+    "minimatch": "^11.0.22",
+    "rimraf": "^6.1.6",
+    "ws": "^8.23.4",
+    "zod": "^4.6.7"
+  },
+  "pnpm": {
+    "overrides": {
+      "brace-expansion": "^2.1.8",
+      "cross-spawn": "^7.1.2",
+      "diff": "^4.0.4",
+      "esbuild": "^0.25.0",
+      "gaxios": "^7.3.1",
+      "glob": "^15.0.10",
+      "jws": "^4.0.1",
+      "minimatch": "^11.0.22",
+      "rimraf": "^6.1.6",
+      "ws": "^8.23.4",
+      "zod": "^4.6.7"
+    }
   }
 }
-
